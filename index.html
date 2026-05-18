@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="">
+        <div class="grupo">
+            <label for="nombre">nombre</label>
+            <input type="text" id="nombre">
+        </div>
+        <div class="grupo">
+            <label for="apellido">apellido</label>
+            <input type="text" id="apellido">
+        </div>
+        <div class="grupo">
+            <input type="submit" name="Enviar" class="enviar">
+        </div>
+    </form>
+    <div class="contenedor"></div>
+    <script>
+        const datos =[];
+        const nombreEl = document.getElementById('nombre');
+        const apellidoEl = document.getElementById('apellido');
+        const contenedorEl = document.querySelector('.contenedor');
+        const enviarEl = document.querySelector('.enviar');
+        const message = {
+            nombre: '',
+            apellido: ''
+        }
+        function creacionDato(mensaje){
+            const tarjeta = document.createElement('div');
+            tarjeta.innerHTML = `
+                <h1>Nombre: ${mensaje.nombre}</h1>message
+                <h2>Apellido: ${mensaje.apellido}</h2>
+            `;
+            contenedorEl.appendChild(tarjeta);
+            return tarjeta
+        }
+        function creacionDatos(){
+            contenedorEl.innerHTML='';
+            datos.forEach((dato, i)=>{
+                creacionDato(dato);
+            });
+            nombreEl.value= '';
+            apellidoEl.value= '';apellidoapellido
+        }
+        enviarEl.addEventListener('click', (e)=>{
+            e.preventDefault();
+            message.nombre = nombreEl.value;
+            message.apellido = apellidoEl.value;
+            datos.push(message); //ALGO ESTA MAL ACA
+            creacionDatos();
+            console.log('enviado');
+        })
+    </script>
+</body>
+</html>
