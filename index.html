@@ -28,16 +28,16 @@
         const enviarEl = document.querySelector('.enviar');
         const message = {
             nombre: '',
-            apellido: ''
+            apellido: '',
         }
         function creacionDato(mensaje){
             const tarjeta = document.createElement('div');
             tarjeta.innerHTML = `
-                <h1>Nombre: ${mensaje.nombre}</h1>message
+                <h1>Nombre: ${mensaje.nombre}</h1>
                 <h2>Apellido: ${mensaje.apellido}</h2>
             `;
             contenedorEl.appendChild(tarjeta);
-            return tarjeta
+            return tarjeta;
         }
         function creacionDatos(){
             contenedorEl.innerHTML='';
@@ -45,15 +45,18 @@
                 creacionDato(dato);
             });
             nombreEl.value= '';
-            apellidoEl.value= '';apellidoapellido
+            apellidoEl.value= '';
         }
         enviarEl.addEventListener('click', (e)=>{
             e.preventDefault();
-            message.nombre = nombreEl.value;
-            message.apellido = apellidoEl.value;
-            datos.push(message); //ALGO ESTA MAL ACA
+            const nombre = nombreEl.value;
+            const apellido = apellidoEl.value;
+            const newCard= {
+                nombre, apellido
+            };
+            datos.push(newCard);
+            console.log(datos);
             creacionDatos();
-            console.log('enviado');
         })
     </script>
 </body>
